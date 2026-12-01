@@ -1,0 +1,311 @@
+/* TALK ANYONE — FUTURE 3000 Chat Portal
+   Presentation only: preserves the existing video, messaging and safety logic.
+   Scoped to the /chat route by src/app/chat/layout.tsx.
+*/
+
+.future-portal {
+  --portal-cyan: #67e8f9;
+  --portal-violet: #b6a1ff;
+  --portal-line: rgba(130, 198, 245, 0.17);
+  min-height: 100vh;
+  background: #060a17;
+  color: #eff7ff;
+  color-scheme: dark;
+}
+
+.future-portal main {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 55% 34% at 12% 3%, rgba(10, 110, 181, 0.23), transparent 74%),
+    radial-gradient(ellipse 50% 35% at 95% 35%, rgba(96, 42, 167, 0.18), transparent 76%),
+    linear-gradient(160deg, #070e20 0%, #060918 56%, #0c0b21 100%) !important;
+  color: #eff7ff !important;
+}
+
+.future-portal main::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.17;
+  background-image:
+    linear-gradient(rgba(95, 192, 245, 0.19) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(95, 192, 245, 0.19) 1px, transparent 1px);
+  background-size: 66px 66px;
+  mask-image: linear-gradient(to bottom, black, transparent 76%);
+}
+
+/* Navigation and identity */
+.future-portal header {
+  border-bottom: 1px solid var(--portal-line) !important;
+  background: rgba(7, 13, 29, 0.8) !important;
+  backdrop-filter: blur(22px);
+}
+
+.future-portal header a {
+  color: #e9f6ff !important;
+}
+
+.future-portal header > div > a:first-child {
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+
+.future-portal header > div > a:first-child > span:first-child {
+  border: 1px solid rgba(103, 232, 249, 0.33);
+  background: rgba(103, 232, 249, 0.12) !important;
+  color: var(--portal-cyan) !important;
+  box-shadow: 0 0 27px rgba(49, 198, 237, 0.13);
+}
+
+.future-portal header > div > a:first-child > span:last-child {
+  color: var(--portal-cyan) !important;
+}
+
+.future-portal header > div > div a {
+  border-color: var(--portal-line) !important;
+  border-radius: 999px;
+}
+
+.future-portal header > div > div a:hover {
+  background: rgba(103, 232, 249, 0.09) !important;
+}
+
+/* Chat introduction and connection status */
+.future-portal section > div:first-child > p:first-child {
+  color: var(--portal-cyan) !important;
+}
+
+.future-portal section > div:first-child h1 {
+  color: #f7fbff !important;
+  letter-spacing: -0.035em;
+}
+
+.future-portal section > div:first-child > p:last-child {
+  color: #a9bad3 !important;
+}
+
+.future-portal [role="status"] {
+  border: 1px solid rgba(103, 232, 249, 0.28) !important;
+  border-radius: 18px;
+  background: rgba(16, 38, 63, 0.85) !important;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.future-portal [role="status"] p {
+  color: #d7f4ff !important;
+}
+
+/* Main panels */
+.future-portal section > div.grid > .space-y-4 > div:first-child,
+.future-portal section > div.grid > .space-y-4 > div:nth-child(2),
+.future-portal section > div.grid > aside {
+  border: 1px solid var(--portal-line) !important;
+  border-radius: 26px;
+  background: linear-gradient(152deg, rgba(23, 36, 69, 0.96), rgba(11, 18, 40, 0.98)) !important;
+  color: #e9f5ff !important;
+  box-shadow: 0 24px 70px rgba(1, 4, 19, 0.29), inset 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.future-portal section h2,
+.future-portal section h3 {
+  color: #f4faff !important;
+}
+
+/* Remote video and local preview */
+.future-portal section > div.grid > .space-y-4 > div:first-child > div:nth-child(2) {
+  background: #060e21 !important;
+}
+
+.future-portal video {
+  background: #071126;
+}
+
+.future-portal section > div.grid > .space-y-4 > div:first-child .relative > .absolute.inset-0 {
+  background:
+    radial-gradient(circle at center, rgba(63, 110, 195, 0.26), transparent 58%),
+    linear-gradient(135deg, #101b3b, #090e20 68%, #211437) !important;
+  color: #e3efff !important;
+}
+
+.future-portal section > div.grid > .space-y-4 > div:first-child .relative > .absolute.inset-0 p {
+  color: #b9cee5 !important;
+}
+
+.future-portal section > div.grid > .space-y-4 > div:first-child .absolute[class*="bottom-4"] {
+  border-color: rgba(103, 232, 249, 0.67) !important;
+  box-shadow: 0 0 0 4px rgba(103, 232, 249, 0.05), 0 20px 50px rgba(0, 0, 0, 0.38);
+}
+
+/* Camera and microphone */
+.future-portal section > div.grid > .space-y-4 > div:first-child button {
+  border-color: rgba(103, 232, 249, 0.19) !important;
+  background: rgba(103, 232, 249, 0.08) !important;
+  color: #def8ff !important;
+}
+
+.future-portal section > div.grid > .space-y-4 > div:first-child button:hover:not(:disabled) {
+  background: rgba(103, 232, 249, 0.18) !important;
+}
+
+/* Controls and 18+ rules */
+.future-portal section > div.grid > .space-y-4 > div:nth-child(2) > div:first-child span,
+.future-portal section > div.grid > .space-y-4 > div:nth-child(2) > div:nth-child(2) p,
+.future-portal section > div.grid > .space-y-4 > div:nth-child(2) > div:nth-child(4) p {
+  color: #a9bed5 !important;
+}
+
+.future-portal section > div.grid > .space-y-4 > div:nth-child(2) .mb-5.rounded-2xl {
+  border: 1px solid rgba(103, 232, 249, 0.17) !important;
+  background: rgba(15, 39, 65, 0.64) !important;
+}
+
+.future-portal label[for="talk-anyone-adult-rules"] span,
+.future-portal .space-y-4 > label span {
+  color: #d4e3f5 !important;
+}
+
+.future-portal input[type="checkbox"] {
+  accent-color: #67e8f9 !important;
+}
+
+/* Main actions: Start, Next, Stop */
+.future-portal section > div.grid > .space-y-4 > div:nth-child(2) > .grid > button:nth-child(1) {
+  border: 0 !important;
+  background: linear-gradient(105deg, #67e8f9, #5eaaff) !important;
+  color: #04132a !important;
+  box-shadow: 0 8px 28px rgba(49, 198, 237, 0.16);
+}
+
+.future-portal section > div.grid > .space-y-4 > div:nth-child(2) > .grid > button:nth-child(2) {
+  border: 1px solid rgba(182, 161, 255, 0.34) !important;
+  background: rgba(112, 80, 214, 0.23) !important;
+  color: #eee6ff !important;
+}
+
+.future-portal section > div.grid > .space-y-4 > div:nth-child(2) > .grid > button:nth-child(3) {
+  border: 1px solid rgba(255, 126, 153, 0.25) !important;
+  background: rgba(255, 101, 139, 0.09) !important;
+  color: #ffb7c9 !important;
+}
+
+.future-portal section > div.grid > .space-y-4 > div:nth-child(2) button:not(:disabled):hover {
+  filter: brightness(1.12);
+}
+
+.future-portal section > div.grid > .space-y-4 > div:nth-child(2) > .mt-4 {
+  border-color: var(--portal-line) !important;
+}
+
+.future-portal section > div.grid > .space-y-4 > div:nth-child(2) > .mt-4 button {
+  border: 1px solid rgba(255, 135, 159, 0.31) !important;
+  background: rgba(255, 135, 159, 0.08) !important;
+  color: #ffd5de !important;
+}
+
+.future-portal section > div.grid > .space-y-4 > label {
+  border-color: var(--portal-line) !important;
+  background: rgba(22, 41, 63, 0.83) !important;
+}
+
+.future-portal section > div.grid > .space-y-4 > div:has(#report-reason) {
+  border: 1px solid rgba(182, 161, 255, 0.27) !important;
+  background: #141b35 !important;
+  color: #e5eeff !important;
+}
+
+.future-portal #report-reason {
+  border: 1px solid var(--portal-line) !important;
+  background: #0b1530 !important;
+  color: #f1f7ff !important;
+}
+
+/* Text chat */
+.future-portal section aside > div:first-child {
+  border-color: var(--portal-line) !important;
+}
+
+.future-portal section aside > div:first-child p,
+.future-portal section aside > p:last-child {
+  color: #a9bdd5 !important;
+}
+
+.future-portal section aside > div:nth-child(2) {
+  border: 1px solid rgba(124, 184, 238, 0.09);
+  background: rgba(4, 10, 25, 0.65) !important;
+  scrollbar-color: #285778 #0b1530;
+}
+
+.future-portal section aside > div:nth-child(2) > div.justify-end > div {
+  background: linear-gradient(110deg, #83e5f5, #a2bcff) !important;
+  color: #061629 !important;
+  box-shadow: 0 5px 20px rgba(45, 167, 237, 0.12);
+}
+
+.future-portal section aside > div:nth-child(2) > div.justify-start > div {
+  border: 1px solid rgba(182, 161, 255, 0.18);
+  background: #1d2549 !important;
+  color: #edf0ff !important;
+}
+
+.future-portal section aside > div:nth-child(2) > div:first-child:not(.justify-end):not(.justify-start) p {
+  color: #a8bfd8 !important;
+}
+
+.future-portal section aside form input {
+  border: 1px solid rgba(124, 184, 238, 0.22) !important;
+  background: #0b1731 !important;
+  color: #f2f8ff !important;
+}
+
+.future-portal section aside form input::placeholder {
+  color: #8298b6 !important;
+}
+
+.future-portal section aside form input:focus {
+  border-color: var(--portal-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.11);
+}
+
+.future-portal section aside form button {
+  border: 0 !important;
+  background: #67e8f9 !important;
+  color: #04132a !important;
+}
+
+.future-portal button {
+  transition: background-color 180ms ease, border-color 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+
+.future-portal button:focus-visible,
+.future-portal a:focus-visible,
+.future-portal input:focus-visible,
+.future-portal select:focus-visible {
+  outline: 2px solid #67e8f9 !important;
+  outline-offset: 3px;
+}
+
+.future-portal button:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .future-portal section > div.grid > .space-y-4 > div:first-child,
+  .future-portal section > div.grid > .space-y-4 > div:nth-child(2),
+  .future-portal section > div.grid > aside {
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .future-portal *,
+  .future-portal *::before,
+  .future-portal *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
